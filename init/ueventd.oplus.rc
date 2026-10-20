@@ -10,5 +10,8 @@
 # Reserve
 /dev/block/bootdevice/by-name/oplusreserve1    0660    root    system
 
+# Vibrator (RichTap)
+/dev/awinic_haptic    0660    system    system
+
 # WiFi
 firmware_directories /odm/etc/wifi/

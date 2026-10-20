@@ -1,41 +1,35 @@
-Common_CFlags = ["-Wall"]
-Common_CFlags += ["-Werror"]
+//
+// SPDX-FileCopyrightText: 2025 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
 
-cc_library_shared {
-    name: "vendor.qti.hardware.vibrator.impl.oplus_kona",
+cc_binary {
+    name: "android.hardware.vibrator-service.richtap.oplus",
     vendor: true,
-    cflags: Common_CFlags,
+    relative_install_path: "hw",
+    init_rc: ["android.hardware.vibrator-service.richtap.oplus.rc"],
+    vintf_fragment_modules: ["android.hardware.vibrator-service.richtap.oplus.xml"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
     srcs: [
+        "service.cpp",
         "Vibrator.cpp",
     ],
     shared_libs: [
-        "libcutils",
-        "libutils",
-        "liblog",
-        "libbinder_ndk",
-        "android.hardware.vibrator-V1-ndk",
-    ],
-    export_include_dirs: ["include"],
-}
-
-cc_binary {
-    name: "vendor.qti.hardware.vibrator.service.oplus_kona",
-    vendor: true,
-    relative_install_path: "hw",
-    init_rc: ["vendor.qti.hardware.vibrator.service.oplus_kona.rc"],
-    vintf_fragments: [
-        "vendor.qti.hardware.vibrator.service.oplus_kona.xml",
-    ],
-    cflags: Common_CFlags,
-    srcs: [
-        "service.cpp",
-    ],
-    shared_libs: [
-        "libcutils",
-        "libutils",
         "libbase",
         "libbinder_ndk",
-        "android.hardware.vibrator-V1-ndk",
-        "vendor.qti.hardware.vibrator.impl.oplus_kona",
+        "libcutils",
+        "liblog",
+        "libutils",
+        "android.hardware.vibrator-V2-ndk",
+        "//vendor/oneplus/sm8250-common:libaacvibrator_odm",
     ],
+}
+
+vintf_fragment {
+    name: "android.hardware.vibrator-service.richtap.oplus.xml",
+    src: "android.hardware.vibrator-service.richtap.oplus.xml",
+    vendor: true
 }
